@@ -138,6 +138,7 @@ menu {
 }
 
 .tray-text{
+  font-family:"JetBrainsMono Nerd Font";
   margin-bottom:4px;
 }
 
@@ -185,13 +186,22 @@ menu {
   color: #2ECC71;
 }
 
-.network-container, .app-container{
+.network-container, .app-container, .notification-history{
   min-height:15rem;
   margin:7px;
   margin-top:17px;
   border-radius:15px;
   box-shadow: 0 2px 3px 2px rgba(6,6,11,0.9);
   background-color:rgba(0,0,0,0.28);
+}
+
+.notification-history{
+  min-height:20rem;
+}
+
+.history-empty{
+  color:#a6adc8;
+  margin-top:20px;
 }
 
 .app-container{

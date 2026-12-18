@@ -325,7 +325,7 @@
                         :x "5px"
                         :y "-4px"
                         :width "425px"
-                        :height "91.9%")
+                        :height "1px")
     (box :space-evenly false
          (revealer :transition "slideright"
                    :reveal menurev
@@ -333,7 +333,7 @@
                    (menu_event)))
 )
 
-(defpoll apps :interval "60s"
+(defpoll apps :interval "60s" :initial "[]"
     "./scripts/menu.sh"
 )
 
@@ -363,7 +363,15 @@
                                                      :term "${i.terminal}"
                                         )
                                      )
-                                     ))))))
+                                     )))
+                   (box :class "menuctl-container"
+                        :orientation "v"
+                        :space-evenly false
+                        (label :class "menu-header" :halign "start" :text "Notification Center")
+                        (label :class "menu-subheader" :halign "start" :text ">> History")
+                        (scroll :class "notification-history" :vscroll true :hscroll false
+                                (box :orientation "v" :space-evenly false
+                                     (label :class "history-empty" :text "No notifications")))))))
 
 (defwidget application [name exec icon term]
     (eventbox :cursor "pointer"
